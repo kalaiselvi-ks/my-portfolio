@@ -1,0 +1,1852 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b16">
+<meta name="description" content="Kalaiselvi R — Computer Science, Artificial Intelligence, technology, design and data analytics portfolio.">
+<title>Kalaiselvi R | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #090b16;
+  --bg2: #101426;
+  --glass: rgba(255,255,255,.055);
+  --glass-hover: rgba(255,255,255,.09);
+  --border: rgba(255,255,255,.11);
+  --text: #f4f5ff;
+  --muted: #a1a9c0;
+  --purple: #9b78ff;
+  --blue: #65b8ff;
+  --cyan: #69e0e8;
+  --gradient: linear-gradient(120deg,#8d6bff,#56c7ed);
+  --radius: 20px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans",sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--purple);
+  color: white;
+}
+
+/* BACKGROUND EFFECTS */
+
+.background-effects {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.orb {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: .16;
+}
+
+.orb.one {
+  background: #8058ff;
+  top: -180px;
+  left: -150px;
+}
+
+.orb.two {
+  background: #168bdc;
+  top: 35%;
+  right: -230px;
+}
+
+.orb.three {
+  background: #a94dff;
+  bottom: -200px;
+  left: 20%;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1120px,92%);
+  z-index: 100;
+  padding: 13px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: rgba(15,18,35,.72);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 10px 40px #0003;
+}
+
+.brand {
+  font-family: "Space Grotesk",sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.brand span {
+  color: var(--purple);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  transition: .25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: white;
+}
+
+.nav-contact {
+  padding: 10px 17px;
+  border-radius: 10px;
+  background: var(--gradient);
+  color: #090b16;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* GENERAL */
+
+.container {
+  width: min(1100px,90%);
+  margin: auto;
+}
+
+section {
+  padding: 100px 0 25px;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.section-label::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--cyan);
+}
+
+.section-title {
+  font: 700 clamp(28px,4vw,42px)/1.2 "Space Grotesk",sans-serif;
+  letter-spacing: -1.5px;
+}
+
+.section-description {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+  margin-top: 12px;
+  max-width: 650px;
+}
+
+.gradient-text {
+  background: var(--gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: var(--radius);
+  box-shadow: 0 15px 50px #0002;
+}
+
+/* BUTTONS */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 21px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 800;
+  border: 1px solid transparent;
+  transition: .3s;
+}
+
+.btn-primary {
+  color: #090b16;
+  background: var(--gradient);
+}
+
+.btn-outline {
+  background: var(--glass);
+  border-color: var(--border);
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px #8264ff30;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 790px;
+  display: flex;
+  align-items: center;
+  padding-top: 125px;
+  position: relative;
+}
+
+.hero-content {
+  max-width: 850px;
+  position: relative;
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #b5c4dc;
+  padding: 9px 14px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  font-size: 11px;
+  margin-bottom: 30px;
+}
+
+.availability span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6ee7a5;
+  box-shadow: 0 0 12px #6ee7a5;
+}
+
+.hero h1 {
+  font: 700 clamp(52px,9vw,100px)/.99 "Space Grotesk",sans-serif;
+  letter-spacing: -5px;
+  margin-bottom: 22px;
+}
+
+.hero-role {
+  font-size: clamp(17px,3vw,24px);
+  color: #c5c9dc;
+  margin-bottom: 20px;
+}
+
+.hero-description {
+  max-width: 640px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 27px;
+}
+
+.hero-tags span {
+  border: 1px solid var(--border);
+  background: var(--glass);
+  padding: 9px 14px;
+  border-radius: 30px;
+  font-size: 11px;
+  color: #d7d8ea;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+}
+
+.hero-decoration {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  border: 1px solid #ffffff0c;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.hero-decoration::before,
+.hero-decoration::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #ffffff12;
+  border-radius: 50%;
+}
+
+.hero-decoration::before {
+  width: 250px;
+  height: 250px;
+}
+
+.hero-decoration::after {
+  width: 150px;
+  height: 150px;
+}
+
+.hero-decoration .center-symbol {
+  width: 95px;
+  height: 95px;
+  display: grid;
+  place-items: center;
+  border-radius: 28px;
+  background: linear-gradient(135deg,#8d6bff40,#56c7ed40);
+  border: 1px solid #ffffff2a;
+  font: 700 35px "Space Grotesk";
+  box-shadow: 0 0 70px #8d6bff30;
+}
+
+.hero-decoration .orbit {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: var(--cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 25px var(--cyan);
+}
+
+.hero-decoration .orbit:nth-child(2) {
+  top: 48px;
+  right: 80px;
+}
+
+.hero-decoration .orbit:nth-child(3) {
+  bottom: 60px;
+  left: 45px;
+  background: var(--purple);
+  box-shadow: 0 0 25px var(--purple);
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 22px;
+  margin-top: 32px;
+}
+
+.about-main {
+  padding: 30px;
+}
+
+.about-main p {
+  color: #b9c1d5;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.about-main p + p {
+  margin-top: 15px;
+}
+
+.about-stats {
+  display: grid;
+  gap: 15px;
+}
+
+.stat-card {
+  padding: 23px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #8d6bff20;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.stat-card h3 {
+  font: 700 18px "Space Grotesk";
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+/* PROJECTS */
+
+.projects-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0;
+}
+
+.filter-btn {
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: var(--glass);
+  border-radius: 30px;
+  padding: 9px 15px;
+  font-size: 11px;
+  transition: .25s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--gradient);
+  color: #090b16;
+  border-color: transparent;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 20px;
+}
+
+.project-card {
+  padding: 25px;
+  position: relative;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  background: var(--glass-hover);
+  border-color: #9b78ff65;
+}
+
+.project-icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg,#8d6bff28,#56c7ed28);
+  font-size: 27px;
+  margin-bottom: 20px;
+}
+
+.project-card h3 {
+  font: 700 18px/1.5 "Space Grotesk";
+  margin-bottom: 9px;
+}
+
+.project-type {
+  font-size: 10px;
+  color: var(--cyan);
+  letter-spacing: 1px;
+  margin-bottom: 13px;
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 18px;
+}
+
+.project-tags span {
+  background: #ffffff0a;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px 9px;
+  font-size: 10px;
+  color: #c6c9dc;
+}
+
+.project-action {
+  margin-top: 19px;
+  border: 0;
+  background: none;
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.project-action:hover {
+  color: white;
+}
+
+/* SKILLS */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.skill-card {
+  text-align: center;
+  padding: 22px 12px;
+  transition: .3s;
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  border-color: #8d6bff75;
+  background: var(--glass-hover);
+}
+
+.skill-icon {
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.skill-card h4 {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.skill-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 6px;
+}
+
+/* EDUCATION */
+
+.education-timeline {
+  margin: 35px 0 0 12px;
+  padding-left: 30px;
+  border-left: 2px solid #8d6bff70;
+}
+
+.education-card {
+  position: relative;
+  padding: 28px;
+  margin-bottom: 22px;
+  transition: .3s;
+}
+
+.education-card:hover {
+  transform: translateY(-5px);
+  border-color: #8d6bff85;
+  background: var(--glass-hover);
+}
+
+.education-card::before {
+  content: "";
+  position: absolute;
+  left: -39px;
+  top: 30px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gradient);
+  box-shadow: 0 0 17px #9b78ff90;
+}
+
+.education-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.education-year {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--cyan);
+}
+
+.education-status {
+  color: #86e6b4;
+  background: #40c78c18;
+  border: 1px solid #40c78c45;
+  border-radius: 30px;
+  padding: 7px 11px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .6px;
+}
+
+.education-card h3 {
+  font: 700 19px/1.5 "Space Grotesk";
+  margin-bottom: 9px;
+}
+
+.education-college {
+  color: #b9c6ed;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.education-details {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.education-cgpa {
+  display: inline-flex;
+  margin-top: 17px;
+  padding: 9px 15px;
+  background: #8d6bff20;
+  color: #c7b5ff;
+  border: 1px solid #9b78ff45;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* JOURNEY */
+
+.journey-banner {
+  margin-top: 30px;
+  padding: 30px;
+  background:
+    radial-gradient(circle at 90% 10%,#8d6bff28,transparent 45%),
+    var(--glass);
+}
+
+.journey-banner h3 {
+  font: 700 23px "Space Grotesk";
+  margin: 12px 0;
+}
+
+.journey-banner p {
+  max-width: 700px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.journey-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  margin-top: 18px;
+}
+
+.journey-card {
+  padding: 23px;
+}
+
+.journey-card small {
+  color: var(--cyan);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.journey-card h3 {
+  font: 700 16px "Space Grotesk";
+  margin: 13px 0;
+}
+
+.journey-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* REVIEW / VALUES */
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.value-card {
+  padding: 24px;
+}
+
+.value-card .value-icon {
+  font-size: 25px;
+  margin-bottom: 14px;
+}
+
+.value-card h3 {
+  font: 700 15px "Space Grotesk";
+  margin-bottom: 9px;
+}
+
+.value-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact-panel {
+  text-align: center;
+  padding: 55px 25px;
+  margin-top: 30px;
+  background:
+    radial-gradient(circle at 50% 0%,#8d6bff30,transparent 55%),
+    var(--glass);
+}
+
+.contact-panel h2 {
+  font: 700 clamp(28px,5vw,43px) "Space Grotesk";
+}
+
+.contact-panel p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 570px;
+  margin: 15px auto 25px;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.social-links a {
+  padding: 12px 17px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 12px;
+  transition: .25s;
+}
+
+.social-links a:hover {
+  background: #8d6bff28;
+  border-color: var(--purple);
+  transform: translateY(-3px);
+}
+
+.email-text {
+  display: inline-block;
+  color: var(--cyan);
+  font-size: 13px;
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 45px 15px 35px;
+  color: #7f8aa4;
+  font-size: 11px;
+  line-height: 2;
+}
+
+/* MODAL */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #000b;
+  backdrop-filter: blur(8px);
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal {
+  width: min(550px,100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 30px;
+  background: #15182a;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 20px 80px #0008;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-head h3 {
+  font: 700 20px "Space Grotesk";
+}
+
+.modal-close {
+  border: 0;
+  background: none;
+  font-size: 25px;
+}
+
+.modal-content {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+/* TOAST */
+
+.toast {
+  position: fixed;
+  z-index: 300;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%,20px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 13px 20px;
+  background: #20263b;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 12px;
+  transition: .3s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%,0);
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease,transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .hero-decoration {
+    opacity: .35;
+    right: -130px;
+  }
+
+  .nav-links {
+    gap: 13px;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+}
+
+@media(max-width:650px) {
+  .navbar {
+    top: 8px;
+    padding: 12px 14px;
+    width: 95%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .nav-contact {
+    padding: 8px 12px;
+    font-size: 10px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding: 5px 0;
+    gap: 19px;
+  }
+
+  .nav-links a {
+    white-space: nowrap;
+    font-size: 11px;
+  }
+
+  .hero {
+    min-height: 750px;
+    padding-top: 180px;
+  }
+
+  .hero h1 {
+    letter-spacing: -3px;
+  }
+
+  .hero-decoration {
+    width: 200px;
+    height: 200px;
+    top: auto;
+    bottom: 20px;
+    right: -40px;
+    transform: none;
+    opacity: .25;
+  }
+
+  .hero-decoration::before { width: 140px; height: 140px; }
+  .hero-decoration::after { width: 80px; height: 80px; }
+  .hero-decoration .center-symbol { width: 65px; height: 65px; font-size: 24px; }
+
+  section {
+    padding-top: 75px;
+  }
+
+  .container {
+    width: 90%;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .journey-grid,
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .education-timeline {
+    padding-left: 23px;
+  }
+
+  .education-card::before {
+    left: -32px;
+  }
+
+  .education-card {
+    padding: 21px;
+  }
+
+  .contact-panel {
+    padding: 40px 18px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-effects" aria-hidden="true">
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="orb three"></div>
+</div>
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+  <a href="#home" class="brand">KR<span>.</span></a>
+
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#journey">Journey</a>
+  </nav>
+
+  <a href="#contact" class="nav-contact">Let's Connect ↗</a>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero container" id="home">
+
+  <div class="hero-content reveal">
+
+    <div class="availability">
+      <span></span>
+      Welcome to my creative space
+    </div>
+
+    <h1>
+      Hi, I'm<br>
+      <span class="gradient-text">Kalaiselvi R.</span>
+    </h1>
+
+    <div class="hero-role">
+      Computer Science & Artificial Intelligence Student
+    </div>
+
+    <p class="hero-description">
+      A motivated postgraduate student passionate about technology,
+      software development, design and data analytics. I enjoy
+      transforming ideas into meaningful solutions, exploring
+      emerging technologies and building things that make a difference.
+    </p>
+
+    <div class="hero-tags">
+      <span>Design</span>
+      <span>Data Analytics</span>
+      <span>Technology</span>
+    </div>
+
+    <div class="hero-buttons">
+      <a href="#projects" class="btn btn-primary">Explore My Projects ↗</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+
+  </div>
+
+  <div class="hero-decoration" aria-hidden="true">
+    <div class="center-symbol">KR</div>
+    <span class="orbit"></span>
+    <span class="orbit"></span>
+  </div>
+
+</section>
+
+<div class="container">
+
+<!-- ABOUT -->
+
+<section id="about">
+
+  <div class="reveal">
+    <div class="section-label">01 / About Me</div>
+    <h2 class="section-title">A little about <span class="gradient-text">myself.</span></h2>
+    <p class="section-description">
+      Curiosity drives me. Creativity inspires me. Technology helps me build.
+    </p>
+  </div>
+
+  <div class="about-grid">
+
+    <div class="glass about-main reveal">
+      <p>
+        I am Kalaiselvi R, a postgraduate student pursuing
+        M.Sc. Computer Science with Artificial Intelligence
+        at Guru Nanak College.
+      </p>
+
+      <p>
+        I completed my B.Sc. Computer Science with Artificial
+        Intelligence at SDNB Vaishnav College for Women.
+      </p>
+
+      <p>
+        I am interested in Artificial Intelligence, Machine Learning,
+        Python programming, software development, Designing and
+        Data Analytics.
+      </p>
+
+      <p>
+        I believe in continuous learning, creative thinking and
+        developing practical solutions to real-world problems.
+        My goal is to grow as a technology professional and
+        contribute to meaningful innovations.
+      </p>
+    </div>
+
+    <div class="about-stats reveal">
+
+      <div class="glass stat-card">
+        <div class="stat-icon">🎓</div>
+        <div>
+          <h3>9.5 CGPA</h3>
+          <p>Current Master's CGPA</p>
+        </div>
+      </div>
+
+      <div class="glass stat-card">
+        <div class="stat-icon">🤖</div>
+        <div>
+          <h3>AI & ML</h3>
+          <p>Academic Focus</p>
+        </div>
+      </div>
+
+      <div class="glass stat-card">
+        <div class="stat-icon">💡</div>
+        <div>
+          <h3>Creative</h3>
+          <p>Learning & Innovation</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+  <div class="projects-header reveal">
+    <div>
+      <div class="section-label">02 / My Work</div>
+      <h2 class="section-title">Featured <span class="gradient-text">Projects.</span></h2>
+      <p class="section-description">
+        A collection of academic projects and technical explorations.
+      </p>
+    </div>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-filter="All">All Projects</button>
+    <button class="filter-btn" data-filter="Featured">Featured</button>
+    <button class="filter-btn" data-filter="Research">Research</button>
+  </div>
+
+  <div class="project-grid" id="projectGrid">
+
+    <article class="glass project-card reveal">
+      <div class="project-icon">🚘</div>
+
+      <div class="project-type">HARDWARE · SAFETY TECHNOLOGY</div>
+
+      <h3>Anti-Sleep Driving Glass</h3>
+
+      <p>
+        A smart wearable concept designed to detect driver drowsiness
+        and improve road safety through continuous monitoring.
+        The project explores eye-blink and fatigue detection,
+        along with alert mechanisms.
+      </p>
+
+      <div class="project-tags">
+        <span>Python</span>
+        <span>OpenCV</span>
+        <span>Arduino</span>
+        <span>IoT</span>
+        <span>Sensors</span>
+      </div>
+
+      <button class="project-action" data-project="driving">
+        Explore Project Details ↗
+      </button>
+    </article>
+
+    <article class="glass project-card reveal">
+      <div class="project-icon">🧠</div>
+
+      <div class="project-type">RESEARCH · MACHINE LEARNING</div>
+
+      <h3>Cyberbullying Detection Using ML</h3>
+
+      <p>
+        An NLP-based classification approach to identify potentially
+        harmful or abusive online text. The project explores text
+        preprocessing, feature representation and machine learning models.
+      </p>
+
+      <div class="project-tags">
+        <span>Python</span>
+        <span>NLP</span>
+        <span>Machine Learning</span>
+        <span>Scikit-learn</span>
+        <span>Research</span>
+      </div>
+
+      <button class="project-action" data-project="cyber">
+        Explore Project Details ↗
+      </button>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+  <div class="reveal">
+    <div class="section-label">03 / My Toolkit</div>
+    <h2 class="section-title">Skills & <span class="gradient-text">Technologies.</span></h2>
+    <p class="section-description">
+      Tools and technologies included in my learning and development journey.
+    </p>
+  </div>
+
+  <div class="skills-grid" id="skillsGrid">
+
+    <div class="glass skill-card reveal">
+      <div class="skill-icon">🐍</div>
+      <h4>Python</h4>
+      <small>Programming</small>
+    </div>
+
+    <div class="glass skill-card reveal">
+      <div class="skill-icon">🌐</div>
+      <h4>HTML</h4>
+      <small>Web Development</small>
+    </div>
+
+    <div class="glass skill-card reveal">
+      <div class="skill-icon">🎨</div>
+      <h4>CSS</h4>
+      <small>Web Design</small>
+    </div>
+
+    <div class="glass skill-card reveal">
+      <div class="skill-icon">⚡</div>
+      <h4>JavaScript</h4>
+      <small>Web Development</small>
+    </div>
+
+    <div class="glass skill-card reveal">
+      <div class="skill-icon">🗄️</div>
+      <h4>MySQL</h4>
+      <small>Database</small>
+    </div>
+
+    <div class="glass skill-card reveal">
+      <div class="skill-icon">📊</div>
+      <h4>Power BI</h4>
+      <small>Analytics</small>
+    </div>
+
+    <div class="glass skill-card reveal">
+      <div class="skill-icon">📈</div>
+      <h4>Tableau</h4>
+      <small>Analytics</small>
+    </div>
+
+    <div class="glass skill-card reveal">
+      <div class="skill-icon">🖌️</div>
+      <h4>Figma</h4>
+      <small>UI / UX Design</small>
+    </div>
+
+    <div class="glass skill-card reveal">
+      <div class="skill-icon">✏️</div>
+      <h4>Adobe XD</h4>
+      <small>Design</small>
+    </div>
+
+    <div class="glass skill-card reveal">
+      <div class="skill-icon">🎭</div>
+      <h4>Adobe Illustrator</h4>
+      <small>Design</small>
+    </div>
+
+    <div class="glass skill-card reveal">
+      <div class="skill-icon">📗</div>
+      <h4>Microsoft Excel</h4>
+      <small>Productivity</small>
+    </div>
+
+    <div class="glass skill-card reveal">
+      <div class="skill-icon">📘</div>
+      <h4>Microsoft Word</h4>
+      <small>Productivity</small>
+    </div>
+
+    <div class="glass skill-card reveal">
+      <div class="skill-icon">📙</div>
+      <h4>PowerPoint</h4>
+      <small>Productivity</small>
+    </div>
+
+    <div class="glass skill-card reveal">
+      <div class="skill-icon">☕</div>
+      <h4>Java</h4>
+      <small>Programming</small>
+    </div>
+
+    <div class="glass skill-card reveal">
+      <div class="skill-icon">⚛️</div>
+      <h4>React.js</h4>
+      <small>Web Development</small>
+    </div>
+
+    <div class="glass skill-card reveal">
+      <div class="skill-icon">🟢</div>
+      <h4>Node.js</h4>
+      <small>Web Development</small>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+  <div class="reveal">
+    <div class="section-label">04 / Academic Background</div>
+    <h2 class="section-title">My <span class="gradient-text">Education.</span></h2>
+    <p class="section-description">
+      My academic journey in Computer Science and Artificial Intelligence.
+    </p>
+  </div>
+
+  <div class="education-timeline">
+
+    <article class="glass education-card reveal">
+
+      <div class="education-top">
+        <span class="education-year">2025 — 2027</span>
+        <span class="education-status">CURRENTLY PURSUING</span>
+      </div>
+
+      <h3>M.Sc. Computer Science with Artificial Intelligence</h3>
+
+      <div class="education-college">
+        🎓 Guru Nanak College
+      </div>
+
+      <p class="education-details">
+        Postgraduate Degree<br>
+        Specialization: Computer Science with Artificial Intelligence
+      </p>
+
+      <span class="education-cgpa">★ CGPA: 9.5</span>
+
+    </article>
+
+    <article class="glass education-card reveal">
+
+      <div class="education-top">
+        <span class="education-year">2022 — 2025</span>
+        <span class="education-status">COMPLETED</span>
+      </div>
+
+      <h3>B.Sc. Computer Science with Artificial Intelligence</h3>
+
+      <div class="education-college">
+        🎓 SDNB Vaishnav College for Women
+      </div>
+
+      <p class="education-details">
+        Undergraduate Degree<br>
+        Specialization: Computer Science with Artificial Intelligence
+      </p>
+
+      <span class="education-cgpa">★ CGPA: 7.5</span>
+
+    </article>
+
+  </div>
+
+</section>
+
+<!-- JOURNEY -->
+
+<section id="journey">
+
+  <div class="reveal">
+    <div class="section-label">05 / My Journey</div>
+    <h2 class="section-title">The Story of <span class="gradient-text">Growth.</span></h2>
+    <p class="section-description">
+      Every experience is a new opportunity to learn, explore and improve.
+    </p>
+  </div>
+
+  <div class="glass journey-banner reveal">
+    <div class="section-label">MY PERSONAL JOURNEY</div>
+    <h3>The Beginning of Something Great</h3>
+    <p>
+      My journey is driven by curiosity, creativity and a passion
+      for continuous learning. From exploring computer science
+      to developing projects and experimenting with design,
+      every experience helps me grow.
+    </p>
+  </div>
+
+  <div class="journey-grid">
+
+    <article class="glass journey-card reveal">
+      <small>CHAPTER 01</small>
+      <h3>The Curious Explorer</h3>
+      <p>
+        Building a foundation in computer science, discovering
+        programming and exploring the world of technology.
+      </p>
+    </article>
+
+    <article class="glass journey-card reveal">
+      <small>CHAPTER 02</small>
+      <h3>From Learning to Building</h3>
+      <p>
+        Completing undergraduate studies, developing practical
+        projects and exploring machine learning and software development.
+      </p>
+    </article>
+
+    <article class="glass journey-card reveal">
+      <small>CHAPTER 03</small>
+      <h3>The Future Is Loading</h3>
+      <p>
+        Pursuing postgraduate studies in Artificial Intelligence,
+        exploring emerging technologies and preparing for new challenges.
+      </p>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- VALUES -->
+
+<section id="values">
+
+  <div class="reveal">
+    <div class="section-label">06 / What Drives Me</div>
+    <h2 class="section-title">My Core <span class="gradient-text">Values.</span></h2>
+    <p class="section-description">
+      The mindset behind my learning and creative work.
+    </p>
+  </div>
+
+  <div class="values-grid">
+
+    <article class="glass value-card reveal">
+      <div class="value-icon">💡</div>
+      <h3>Creativity</h3>
+      <p>
+        Exploring new ideas and approaching challenges with
+        imagination and an open mind.
+      </p>
+    </article>
+
+    <article class="glass value-card reveal">
+      <div class="value-icon">📚</div>
+      <h3>Continuous Learning</h3>
+      <p>
+        Improving my knowledge and adapting to new tools,
+        technologies and opportunities.
+      </p>
+    </article>
+
+    <article class="glass value-card reveal">
+      <div class="value-icon">🚀</div>
+      <h3>Innovation</h3>
+      <p>
+        Turning ideas into practical solutions and learning
+        through experimentation.
+      </p>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+  <div class="glass contact-panel reveal">
+
+    <div class="section-label" style="justify-content:center">
+      LET'S CONNECT
+    </div>
+
+    <h2>Let's Create Something <span class="gradient-text">Amazing.</span></h2>
+
+    <p>
+      Have an interesting idea, a project opportunity or a reason
+      to collaborate? I'd love to connect and explore new possibilities.
+    </p>
+
+    <a class="btn btn-primary"
+       href="mailto:kalaiselvir1114@gmail.com?subject=Portfolio%20Contact">
+      ✉ Send Me an Email
+    </a>
+
+    <div class="social-links">
+
+      <a href="https://www.linkedin.com/in/kalaiselvi-r-6b3561375"
+         target="_blank" rel="noopener noreferrer">
+        LinkedIn ↗
+      </a>
+
+      <a href="https://github.com/kalaiselvi-ks"
+         target="_blank" rel="noopener noreferrer">
+        GitHub ↗
+      </a>
+
+      <a href="mailto:kalaiselvir1114@gmail.com">
+        Email ↗
+      </a>
+
+      <!-- Replace with your real WhatsApp number before publishing -->
+      <a href="https://wa.me/91XXXXXXXXXX"
+         target="_blank" rel="noopener noreferrer">
+        WhatsApp ↗
+      </a>
+
+    </div>
+
+    <a class="email-text" href="mailto:kalaiselvir1114@gmail.com">
+      kalaiselvir1114@gmail.com
+    </a>
+
+  </div>
+
+</section>
+
+</div>
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <p>Designed & Developed with ❤️ by <strong>Kalaiselvi R.</strong></p>
+  <p>© <span id="year"></span> Kalaiselvi R. All Rights Reserved.</p>
+  <p>Made in India 🇮🇳</p>
+</footer>
+
+<!-- PROJECT MODAL -->
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog"
+     aria-modal="true" aria-labelledby="modalTitle">
+
+  <div class="modal">
+
+    <div class="modal-head">
+      <h3 id="modalTitle">Project Details</h3>
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    </div>
+
+    <div class="modal-content" id="modalContent"></div>
+
+  </div>
+
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+
+/* PROJECT DETAILS */
+
+const projectDetails = {
+
+  driving: {
+    title: "Anti-Sleep Driving Glass",
+    content: `Project Category: Hardware & Safety Technology
+
+Description:
+A smart wearable system concept designed to help detect driver drowsiness and improve road safety.
+
+Project Highlights:
+• Explores eye-blink and fatigue detection techniques.
+• Uses sensor and computer vision concepts.
+• Designed around real-time buzzer and vibration alerts.
+• Connects hardware and software through embedded systems.
+
+Technologies:
+Python, OpenCV, Arduino and Sensors.
+
+Project Goal:
+To explore a technology-based approach to reducing drowsy-driving risks.`
+  },
+
+  cyber: {
+    title: "Cyberbullying Detection Using Machine Learning",
+    content: `Project Category: Research & Machine Learning
+
+Description:
+An NLP-based classification approach to identify potentially harmful or abusive online text.
+
+Project Highlights:
+• Designed a text classification workflow.
+• Explored tokenization and stopword removal.
+• Explored TF-IDF and Word2Vec representations.
+• Compared Logistic Regression, SVM and Random Forest.
+
+Technologies:
+Python, Scikit-learn, Pandas and NLTK.
+
+Research Note:
+Add your verified accuracy, precision, recall and F1-score if available.`
+  }
+
+};
+
+/* OPEN PROJECT DETAILS */
+
+const modal = document.getElementById("modalBackdrop");
+const modalTitle = document.getElementById("modalTitle");
+const modalContent = document.getElementById("modalContent");
+
+document.querySelectorAll("[data-project]").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const project = projectDetails[button.dataset.project];
+
+    if (!project) return;
+
+    modalTitle.textContent = project.title;
+    modalContent.textContent = project.content;
+    modal.classList.add("open");
+
+  });
+
+});
+
+function closeModal() {
+  modal.classList.remove("open");
+}
+
+document.getElementById("modalClose")
+  .addEventListener("click",closeModal);
+
+modal.addEventListener("click",event => {
+  if (event.target === modal) closeModal();
+});
+
+document.addEventListener("keydown",event => {
+  if (event.key === "Escape") closeModal();
+});
+
+/* PROJECT FILTERS */
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".project-card");
+
+filterButtons.forEach(button => {
+
+  button.addEventListener("click",() => {
+
+    filterButtons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+
+    const selected = button.dataset.filter;
+
+    projectCards.forEach(card => {
+
+      const type = card.querySelector(".project-type").textContent;
+
+      const show =
+        selected === "All" ||
+        (selected === "Featured" && type.includes("HARDWARE")) ||
+        (selected === "Research" && type.includes("RESEARCH"));
+
+      card.style.display = show ? "" : "none";
+
+    });
+
+  });
+
+});
+
+/* NAVIGATION ACTIVE STATE */
+
+const sections = document.querySelectorAll("main section[id]");
+const navItems = document.querySelectorAll(".nav-links a");
+
+if ("IntersectionObserver" in window) {
+
+  const navObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        navItems.forEach(link => {
+
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + entry.target.id
+          );
+
+        });
+
+      }
+
+    });
+
+  },{threshold:.35});
+
+  sections.forEach(section => navObserver.observe(section));
+
+}
+
+/* SCROLL REVEAL */
+
+const revealItems = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+  const revealObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+
+      }
+
+    });
+
+  },{threshold:.12});
+
+  revealItems.forEach(item => revealObserver.observe(item));
+
+} else {
+
+  revealItems.forEach(item => item.classList.add("visible"));
+
+}
+
+/* TOAST */
+
+function showToast(message) {
+
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(window.toastTimer);
+
+  window.toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  },2500);
+
+}
+
+/* FOOTER YEAR */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
